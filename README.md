@@ -1,21 +1,21 @@
 # 🎧 Spotify Popularity Prediction
 
-A Machine Learning project that predicts the popularity category of a Spotify track based on its audio features using a complete Scikit-learn pipeline and a Streamlit web application.
+An end-to-end Machine Learning project that predicts a Spotify track's popularity category from its audio features using a Scikit-learn Pipeline and an interactive Streamlit web application.
 
-The project demonstrates an end-to-end ML workflow—from data preprocessing and feature engineering to model training, evaluation, and deployment.
+The project demonstrates the complete ML workflow—from preprocessing and feature engineering to model training, evaluation, and deployment.
 
 ---
 
 ## 🚀 Features
 
-- 🎵 Predicts song popularity from audio features
+- 🎵 Predict song popularity from Spotify audio features
 - 🧠 End-to-end Scikit-learn Pipeline
-- 🏗️ Custom feature engineering using a custom transformer
+- 🏗️ Custom feature engineering with a custom transformer
 - 🌲 Random Forest Classifier
-- 🔍 Hyperparameter tuning with GridSearchCV
-- 📊 Cross-validation for model stability
-- 🎨 Interactive Streamlit web interface
-- 💾 Serialized trained model using Joblib
+- 🔍 Hyperparameter tuning using GridSearchCV
+- 📊 5-Fold Cross Validation
+- 🎨 Interactive Streamlit interface
+- 💾 Model serialization with Joblib
 
 ---
 
@@ -23,12 +23,17 @@ The project demonstrates an end-to-end ML workflow—from data preprocessing and
 
 ```text
 .
-├── app.py                           # Streamlit web application
-├── train_pipeline.py                # Model training pipeline
-├── preprocessor.py                  # Custom preprocessing transformer
-├── evaluation.py                    # Model evaluation
-├── model.pkl                        # Trained model
+├── app.py                     # Streamlit application
+├── train_pipeline.py          # Train and save the ML model
+├── evaluation.py              # Model evaluation
+├── preprocessor.py            # Custom transformer
 ├── requirements.txt
+├── train_data/
+│   └── train.csv
+├── snaps/
+│   ├── demo1.png
+│   ├── demo2.png
+│   └── demo3.png
 └── README.md
 ```
 
@@ -36,7 +41,7 @@ The project demonstrates an end-to-end ML workflow—from data preprocessing and
 
 ## 📊 Dataset
 
-The project uses the Spotify Tracks dataset containing audio characteristics such as:
+The model uses Spotify audio features such as:
 
 - Year
 - Danceability
@@ -52,13 +57,13 @@ The project uses the Spotify Tracks dataset containing audio characteristics suc
 - Mode
 - Explicit
 
-The original popularity score is converted into three classes:
+The original popularity score is converted into three categories:
 
 | Popularity Score | Class  |
 | ---------------- | ------ |
-| 0 – 39           | Low    |
-| 40 – 69          | Medium |
-| 70 – 100         | High   |
+| 0–39             | Low    |
+| 40–69            | Medium |
+| 70–100           | High   |
 
 ---
 
@@ -89,22 +94,6 @@ Prediction
 
 ---
 
-## 🧠 Feature Engineering
-
-A custom Scikit-learn transformer converts the release year into decades.
-
-Example:
-
-| Year | Decade |
-| ---- | ------ |
-| 1994 | 1990   |
-| 2007 | 2000   |
-| 2022 | 2020   |
-
-This transformation is integrated directly into the training pipeline.
-
----
-
 ## 🛠️ Technologies Used
 
 - Python
@@ -121,21 +110,10 @@ This transformation is integrated directly into the training pipeline.
 The project includes:
 
 - Train/Test Split
-- Classification Report
 - Accuracy Score
+- Classification Report
 - 5-Fold Cross Validation
 - GridSearchCV Hyperparameter Tuning
-
----
-
-## 🎯 Streamlit Application
-
-The web application allows users to:
-
-- Select audio features
-- Configure track metadata
-- Predict popularity instantly
-- View prediction results interactively
 
 ---
 
@@ -153,51 +131,86 @@ Move into the project directory:
 cd Spotify_Song_Popularity_Prediction
 ```
 
-Install dependencies:
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Streamlit application:
+---
+
+## ▶️ Usage
+
+### Step 1 — Train the model
+
+Run the training pipeline to generate the trained model.
+
+```bash
+python train_pipeline.py
+```
+
+This will create:
+
+```text
+model.pkl
+```
+
+in the project directory.
+
+> **Note:** The Streamlit application requires `model.pkl`. If it doesn't exist, the application will not start.
+
+---
+
+### Step 2 — Launch the application
 
 ```bash
 streamlit run app.py
----
+```
 
-## 📌 Future Improvements
-
-- Add feature importance visualization
-- Compare multiple ML models
-- Deploy online using Streamlit Community Cloud
-- Improve UI/UX
-- Add SHAP explainability
-- Automatic retraining pipeline
-- Docker support
-- CI/CD with GitHub Actions
+Open the local URL displayed in your terminal (usually `http://localhost:8501`).
 
 ---
 
 ## 📷 Demo
 
-<img width="900" alt="demo" src="snaps/demo1.png">
-<img width="900" alt="demo" src="snaps/demo2.png">
-<img width="900" alt="demo" src="snaps/demo3.png">
+### Home Screen
+
+<img src="snaps/demo1.png" width="900">
+
+### Enter Song Features
+
+<img src="snaps/demo2.png" width="900">
+
+### Prediction Result
+
+<img src="snaps/demo3.png" width="900">
+
+---
+
+## 📌 Future Improvements
+
+- Compare multiple ML algorithms
+- Feature importance visualization
+- SHAP explainability
+- Model versioning
+- Docker support
+- GitHub Actions for CI/CD
+- Online deployment
 
 ---
 
 ## 📚 What I Learned
 
-Through this project I gained practical experience with:
+This project helped me gain practical experience with:
 
-- Building reusable ML pipelines
-- Custom Scikit-learn transformers
-- Feature engineering
-- Hyperparameter tuning
-- Cross-validation
-- Model serialization with Joblib
-- Streamlit deployment
-- End-to-end machine learning workflow
+- Machine Learning Pipelines
+- Custom Scikit-learn Transformers
+- Feature Engineering
+- Hyperparameter Tuning
+- Cross Validation
+- Model Serialization
+- Streamlit Deployment
+- End-to-End ML Development
 
 ---
 
@@ -211,5 +224,4 @@ Interested in Machine Learning, AI, Data Science, and Backend Development.
 
 ---
 
-## ⭐ If you found this project interesting, consider giving it a star!
-```
+## ⭐ If you found this project useful, consider giving it a star!
