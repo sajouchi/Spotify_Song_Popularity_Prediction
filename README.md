@@ -144,13 +144,13 @@ The web application allows users to:
 Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/spotify-popularity-prediction.git
+git clone https://github.com/sajouchi/Spotify_Song_Popularity_Prediction.git
 ```
 
 Move into the project directory:
 
 ```bash
-cd spotify-popularity-prediction
+cd Spotify_Song_Popularity_Prediction
 ```
 
 Install dependencies:
@@ -163,8 +163,6 @@ Run the Streamlit application:
 
 ```bash
 streamlit run app.py
-```
-
 ---
 
 ## 📌 Future Improvements
@@ -182,9 +180,9 @@ streamlit run app.py
 
 ## 📷 Demo
 
-<img width="900" alt="demo" src="demo1.png">
-<img width="900" alt="demo" src="demo2.png">
-<img width="900" alt="demo" src="demo3.png">
+<img width="900" alt="demo" src="snaps/demo1.png">
+<img width="900" alt="demo" src="snaps/demo2.png">
+<img width="900" alt="demo" src="snaps/demo3.png">
 
 ---
 
@@ -214,3 +212,4 @@ Interested in Machine Learning, AI, Data Science, and Backend Development.
 ---
 
 ## ⭐ If you found this project interesting, consider giving it a star!
+```
